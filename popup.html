@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8">
     <title>Amazon Rewards Collector</title>
@@ -16,9 +16,24 @@
         --btn-text: #111827;
         --btn-disabled-bg: #e5e7eb;
         --btn-disabled-text: #9ca3af;
+        --btn-sec-bg: #ffffff;
+        --btn-sec-hover: #f3f4f6;
+        --btn-sec-text: #111827;
+        --btn-stop-bg: #ef4444;
+        --btn-stop-hover: #dc2626;
         --progress-track: #e5e7eb;
         --progress-bar: #ff9900;
         --link: #007185;
+        --badge-idle-bg: #f3f4f6;
+        --badge-idle-text: #4b5563;
+        --badge-run-bg: rgba(245, 158, 11, 0.14);
+        --badge-run-text: #d97706;
+        --badge-done-bg: rgba(16, 185, 129, 0.14);
+        --badge-done-text: #059669;
+        --badge-stop-bg: rgba(245, 158, 11, 0.14);
+        --badge-stop-text: #b45309;
+        --badge-err-bg: rgba(239, 68, 68, 0.14);
+        --badge-err-text: #dc2626;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -33,9 +48,24 @@
           --btn-text: #0f172a;
           --btn-disabled-bg: #334155;
           --btn-disabled-text: #64748b;
+          --btn-sec-bg: #1e293b;
+          --btn-sec-hover: #283548;
+          --btn-sec-text: #f8fafc;
+          --btn-stop-bg: #ef4444;
+          --btn-stop-hover: #dc2626;
           --progress-track: #334155;
           --progress-bar: #f59e0b;
           --link: #38bdf8;
+          --badge-idle-bg: #1e293b;
+          --badge-idle-text: #94a3b8;
+          --badge-run-bg: rgba(245, 158, 11, 0.18);
+          --badge-run-text: #fbbf24;
+          --badge-done-bg: rgba(16, 185, 129, 0.18);
+          --badge-done-text: #34d399;
+          --badge-stop-bg: rgba(251, 191, 36, 0.18);
+          --badge-stop-text: #fbbf24;
+          --badge-err-bg: rgba(239, 68, 68, 0.18);
+          --badge-err-text: #f87171;
         }
       }
 
@@ -46,7 +76,7 @@
       }
 
       body {
-        width: 240px;
+        width: 300px;
         padding: 16px;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
         background-color: var(--bg);
@@ -57,8 +87,15 @@
       .header {
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 8px;
         margin-bottom: 14px;
+      }
+
+      .header-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
       }
 
       .logo-icon {
@@ -72,6 +109,7 @@
         font-size: 13px;
         font-weight: 800;
         color: #131921;
+        flex-shrink: 0;
       }
 
       h3 {
@@ -80,17 +118,95 @@
         letter-spacing: -0.01em;
       }
 
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        background-color: var(--badge-idle-bg);
+        color: var(--badge-idle-text);
+      }
+
+      .status-badge.running {
+        background-color: var(--badge-run-bg);
+        color: var(--badge-run-text);
+      }
+
+      .status-badge.done {
+        background-color: var(--badge-done-bg);
+        color: var(--badge-done-text);
+      }
+
+      .status-badge.stopped {
+        background-color: var(--badge-stop-bg);
+        color: var(--badge-stop-text);
+      }
+
+      .status-badge.error {
+        background-color: var(--badge-err-bg);
+        color: var(--badge-err-text);
+      }
+
+      .badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: currentColor;
+      }
+
+      .badge-dot.pulse {
+        animation: pulse 1.4s infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(1.25); }
+      }
+
+      .mini-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .mini-stat {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+
+      .mini-stat-label {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+        margin-bottom: 2px;
+      }
+
+      .mini-stat-value {
+        font-size: 18px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.2;
+      }
+
       button {
         background-color: var(--btn-bg);
         color: var(--btn-text);
         border: none;
-        padding: 10px;
+        padding: 10px 12px;
         width: 100%;
         cursor: pointer;
-        border-radius: 6px;
+        border-radius: 8px;
         font-size: 13px;
         font-weight: 600;
-        transition: background-color 0.15s ease;
+        transition: background-color 0.15s ease, opacity 0.15s ease;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -107,24 +223,55 @@
         cursor: not-allowed;
       }
 
+      .btn-stop {
+        display: none;
+        margin-top: 8px;
+        background-color: var(--btn-stop-bg);
+        color: #ffffff;
+      }
+
+      .btn-stop:hover:not(:disabled) {
+        background-color: var(--btn-stop-hover);
+      }
+
+      .btn-secondary {
+        display: none;
+        margin-top: 8px;
+        background-color: var(--btn-sec-bg);
+        color: var(--btn-sec-text);
+        border: 1px solid var(--border);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background-color: var(--btn-sec-hover);
+      }
+
       .progress-container {
         margin-top: 12px;
         background-color: var(--card-bg);
         border: 1px solid var(--border);
-        border-radius: 6px;
+        border-radius: 8px;
         padding: 10px;
       }
 
       .progress-meta {
         display: flex;
         justify-content: space-between;
+        align-items: center;
+        gap: 8px;
         font-size: 11px;
         color: var(--text-muted);
         margin-bottom: 6px;
         font-weight: 600;
       }
 
+      .progress-fraction {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
       .progress-track {
+        position: relative;
         height: 6px;
         background-color: var(--progress-track);
         border-radius: 3px;
@@ -136,21 +283,39 @@
         background-color: var(--progress-bar);
         border-radius: 3px;
         width: 0%;
-        transition: width 0.3s ease;
+        transition: width 0.25s ease;
       }
 
-      .status {
+      .progress-fill.indeterminate {
+        width: 40% !important;
+        position: relative;
+        animation: indeterminate 1.3s infinite ease-in-out;
+      }
+
+      @keyframes indeterminate {
+        0% { left: -40%; }
+        100% { left: 100%; }
+      }
+
+      .status-card {
         margin-top: 10px;
+        padding: 8px 10px;
+        background-color: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
         font-size: 12px;
         color: var(--text-muted);
         line-height: 1.4;
+        word-break: break-word;
       }
 
       .footer-link {
         margin-top: 14px;
         padding-top: 10px;
         border-top: 1px solid var(--border);
-        text-align: center;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
       }
 
       .footer-link a {
@@ -167,27 +332,46 @@
   </head>
   <body>
     <div class="header">
-      <div class="logo-icon">✓</div>
-      <h3>Rewards Collector</h3>
+      <div class="header-brand">
+        <div class="logo-icon">✓</div>
+        <h3>Rewards Collector</h3>
+      </div>
+      <div id="statusBadge" class="status-badge">
+        <span id="statusDot" class="badge-dot"></span>
+        <span id="statusBadgeText">Ready</span>
+      </div>
+    </div>
+
+    <div class="mini-stats">
+      <div class="mini-stat">
+        <div class="mini-stat-label">This Session</div>
+        <div class="mini-stat-value" id="miniSessionCount">0</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-label">Lifetime Total</div>
+        <div class="mini-stat-value" id="miniTotalCount">0</div>
+      </div>
     </div>
 
     <button id="startBtn">Start</button>
-    <button id="stopBtn" style="display: none; margin-top: 8px; background-color: #ef4444; color: #ffffff;">Stop</button>
+    <button id="stopBtn" class="btn-stop">Stop</button>
+    <button id="loginBtn" class="btn-secondary">Open Amazon Sign-In</button>
 
     <div id="progressBox" class="progress-container" style="display: none;">
       <div class="progress-meta">
-        <span id="progressLabel">Collecting...</span>
-        <span id="progressFraction">0 / 0</span>
+        <span id="progressLabel">Preparing...</span>
+        <span id="progressFraction" class="progress-fraction"></span>
       </div>
       <div class="progress-track">
         <div id="progressBar" class="progress-fill"></div>
       </div>
     </div>
 
-    <div id="status" class="status">Click Start to collect all available rewards</div>
+    <div id="status" class="status-card">Click Start to collect all available rewards</div>
 
     <div class="footer-link">
-      <a href="#" id="viewSummaryLink">View Summary Page &rarr;</a>
+      <a href="#" id="openRewardsLink">Open Rewards</a>
+      <a href="#" id="viewSummaryLink">Summary Page &rarr;</a>
     </div>
 
     <script src="popup.js"></script>

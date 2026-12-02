@@ -1,12 +1,12 @@
 # Amazon Rewards Coupon Collector Chrome Extension
 
-Chrome extension that automatically collects all available coupons and rewards on the Amazon Rewards page (`amazon.in/h/rewards`) using mobile device emulation (393 x 852) to surface all mobile-exclusive cards and rewards.
+Chrome extension that collects available coupons and rewards on the Amazon Rewards page (`amazon.in/h/rewards`) using mobile device emulation (`393 x 852`) and realistic manual-paced scrolling and clicks.
 
 ## Features
 
-- **Single Click ("Start")**: Opens the rewards page via link, configures mobile inspect view emulation (393 x 852 viewport + mobile User-Agent), refreshes to fetch the mobile UI with more reward cards, and automatically collects all available coupons.
-- **Silent & Abstract Operation**: No disruptive browser popups or alerts. Abstracted status messages ("Collecting available coupons...", "All available coupons collected").
-- **Automatic Summary Page**: Automatically closes the rewards page upon completion and redirects to a dedicated summary page showing session coupons, all-time totals, and collection history.
+- **Single Click ("Start")**: Opens or focuses `amazon.in/h/rewards`, configures mobile view emulation (`393 x 852` viewport + mobile User-Agent), reloads into the mobile rewards layout, scrolls vertically and horizontally through reward lists, and collects available coupons with realistic pacing.
+- **Live Popup & Summary Dashboard**: Tracks real-time progress across page load, vertical discovery, carousel expansion, and coupon collection, with a live **Stop** button and session history (`summary.html`).
+- **Keeps Rewards Tab Open**: Leaves your Amazon Rewards tab open after completion or stop so you can inspect and redeem collected offers immediately.
 
 ## Installation
 
@@ -19,12 +19,12 @@ Chrome extension that automatically collects all available coupons and rewards o
 ## Usage
 
 1. Click the extension icon in the Chrome toolbar.
-2. Click the **"Start"** button.
+2. Click **"Start"**.
 3. The extension will automatically:
-   - Open and prepare the Amazon Rewards page in mobile layout
-   - Sequentially collect all available coupons with safety delays
-   - Close the rewards tab once collection is complete
-   - Redirect to the **Summary Page** displaying collected counts and history
+   - Prepare the Amazon Rewards page in mobile layout and wait for it to load
+   - Scroll to the bottom and expand horizontal reward carousels until all cards load
+   - Collect all available coupons while showing live progress in the popup and Summary page
+   - Preserve your collected session stats and history in the Summary page
 
 ## Safety Note
 
